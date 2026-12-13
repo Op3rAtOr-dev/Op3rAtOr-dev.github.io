@@ -44,6 +44,22 @@
             padding: 35px 20px;
         }
 
+        nav {
+            background: #1d2e47;
+            padding: 14px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
         main {
             max-width: 750px;
             margin: 40px auto;
@@ -51,6 +67,10 @@
             background: white;
             border-radius: 10px;
             box-shadow: 0 2px 10px #00000010;
+        }
+
+        section {
+            margin: 25px 0;
         }
 
         button {
@@ -65,6 +85,12 @@
 
         button:hover {
             background: #185fae;
+        }
+
+        .secondary-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #2878d0;
         }
 
         footer {
@@ -82,24 +108,52 @@
         <p>Демонстрационная площадка для веб-аналитики</p>
     </header>
 
+    <nav>
+        <a href="index.html">Главная</a>
+        <a href="about.html">О проекте</a>
+    </nav>
+
     <main>
         <h2>Добро пожаловать!</h2>
 
         <p>
-            Это небольшой учебный сайт, созданный для исследования
-            возможностей систем веб-аналитики.
+            Это учебный сайт, созданный для исследования
+            возможностей современных систем веб-аналитики.
         </p>
 
         <p>
-            Здесь можно проверить посещаемость, источники переходов,
-            действия посетителей и работу целей.
+            С помощью данного проекта можно изучить посещаемость,
+            источники переходов, поведение пользователей
+            и эффективность целевых действий.
         </p>
 
-        <button onclick="showMessage()">
-            Нажми на меня
-        </button>
+        <section>
+            <h3>Проверка целевого действия</h3>
 
-        <p id="message"></p>
+            <p>
+                Нажмите кнопку ниже, чтобы зарегистрировать
+                тестовое взаимодействие с сайтом.
+            </p>
+
+            <button onclick="showMessage()">
+                Нажми на меня
+            </button>
+
+            <p id="message"></p>
+        </section>
+
+        <section>
+            <h3>Дополнительная информация</h3>
+
+            <p>
+                На второй странице размещена информация
+                об учебном проекте.
+            </p>
+
+            <a class="secondary-link" href="about.html">
+                Перейти на страницу «О проекте» →
+            </a>
+        </section>
     </main>
 
     <footer>
@@ -108,8 +162,24 @@
 
     <script>
         function showMessage() {
+
             document.getElementById("message").textContent =
                 "Спасибо за посещение учебного сайта!";
+
+            // Цель Яндекс.Метрики
+            if (typeof ym === "function") {
+                ym(115063526, "reachGoal", "button_click");
+            }
+
+            // Событие Matomo
+            if (window._paq) {
+                window._paq.push([
+                    "trackEvent",
+                    "Engagement",
+                    "Button click",
+                    "Main CTA"
+                ]);
+            }
         }
     </script>
 
@@ -120,7 +190,7 @@
     </script>
     <!-- End WebMetrics -->
 
-    <!-- Yandex.Metrika counter -->
+    <!-- Yandex.Metrika -->
     <script type="text/javascript">
         (function(m,e,t,r,i,k,a) {
             m[i]=m[i]||function(){
@@ -140,19 +210,19 @@
             k.src=r,
             a.parentNode.insertBefore(k,a);
 
-        })(window, document, 'script',
-           'https://mc.yandex.ru/metrika/tag.js?id=115063526',
-           'ym');
+        })(window, document, "script",
+           "https://mc.yandex.ru/metrika/tag.js?id=115063526",
+           "ym");
 
-        ym(115063526, 'init', {
-            ssr:true,
-            webvisor:true,
-            clickmap:true,
-            ecommerce:"dataLayer",
+        ym(115063526, "init", {
+            ssr: true,
+            webvisor: true,
+            clickmap: true,
+            ecommerce: "dataLayer",
             referrer: document.referrer,
             url: location.href,
-            accurateTrackBounce:true,
-            trackLinks:true
+            accurateTrackBounce: true,
+            trackLinks: true
         });
     </script>
 
@@ -165,7 +235,7 @@
             />
         </div>
     </noscript>
-    <!-- /Yandex.Metrika counter -->
+    <!-- End Yandex.Metrika -->
 
 </body>
 </html>
